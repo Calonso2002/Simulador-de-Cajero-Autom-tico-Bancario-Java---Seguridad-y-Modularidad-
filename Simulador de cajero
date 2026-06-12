@@ -1,0 +1,85 @@
+import java.util.Scanner;
+
+class CuentaBancaria {
+    private String numeroCuenta;
+    private String pin;
+    private double saldo;
+
+    public CuentaBancaria(String numeroCuenta, String pin, double saldoInicial) {
+        this.numeroCuenta = numeroCuenta;
+        this.pin = pin;
+        this.saldo = saldoInicial;
+    }
+
+    public boolean verificarPin(String intentoPin) {
+        return this.pin.equals(intentoPin);
+    }
+
+    public double getSaldo() { return saldo; }
+
+    public void depositar(double monto) {
+        if (monto > 0) {
+            saldo += monto;
+            System.out.println("💰 Depósito exitoso. Nuevo saldo: $" + saldo);
+        }
+    }
+
+    public boolean retirar(double monto) {
+        if (monto > 0 && monto <= saldo) {
+            saldo -= monto;
+            System.out.println("💸 Retiro exitoso. Recoja su dinero.");
+            System.out.println("Saldo restante: $" + saldo);
+            return true;
+        }
+        System.out.println("❌ Fondos insuficientes o monto inválido.");
+        return false;
+    }
+}
+
+public class CajeroAutomatico {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        CuentaBancaria cuentaCliente = new CuentaBancaria("987654321", "1234", 500.00);
+
+        System.out.println("🏪 BIENVENIDO AL BANCO DIGITAL 🏪");
+        System.out.print("Ingrese su PIN de 4 dígitos: ");
+        String pinIngresado = scanner.nextLine();
+
+        if (!cuentaCliente.verificarPin(pinIngresado)) {
+            System.out.println("❌ PIN Incorrecto. Tarjeta bloqueada por seguridad.");
+            scanner.close();
+            return;
+        }
+
+        int opcion;
+        do {
+            System.out.println("\n--- MENÚ CAJERO ---");
+            System.out.println("1. Consultar Saldo\n2. Depositar\n3. Retirar\n4. Salir");
+            System.out.print("Seleccione una opción: ");
+            opcion = scanner.nextInt();
+
+            switch (opcion) {
+                case 1:
+                    System.out.println("💵 Su saldo actual es: $" + cuentaCliente.getSaldo());
+                    break;
+                case 2:
+                    System.out.print("Monto a depositar: $");
+                    double depo = scanner.nextDouble();
+                    cuentaCliente.depositar(depo);
+                    break;
+                case 3:
+                    System.out.print("Monto a retirar: $");
+                    double retiro = scanner.nextDouble();
+                    cuentaCliente.retirar(retiro);
+                    break;
+                case 4:
+                    System.out.println("Gracias por usar nuestros servicios. ¡Buen día!");
+                    break;
+                default:
+                    System.out.println("Opción no válida.");
+            }
+        } while (opcion != 4);
+
+        scanner.close();
+    }
+}
